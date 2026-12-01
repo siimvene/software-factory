@@ -165,7 +165,7 @@ On a team that is adopting the line, or about to? Start with the
 [field guide](docs/19-field-guide.md): what each person installs, what a day looks like, and the
 three prompts that have an agent do the setup. The list below is the design behind it.
 
-1. [Glossary](docs/00-glossary.md)
+1. [Glossary](docs/00-glossary.md): each term defined once, in the sense this design uses it
 2. [Principles](docs/01-principles.md): gates not instructions, verification discipline, humans inspect output
 3. [The loop](docs/02-loop.md): SPEC, program design, BUILD, VERIFY, SHIP, LEARN and the two write-backs
 4. [Operating contract](docs/03-operating-contract.md): the behavioural rules every agent session loads
