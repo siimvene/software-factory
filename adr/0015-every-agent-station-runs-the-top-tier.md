@@ -1,6 +1,6 @@
 # 0015. Every agent station runs the top tier
 
-- **Status:** accepted for the reference implementation
+- **Status:** superseded by [0020](0020-pin-a-model-only-if-you-own-the-bump.md) (2026-12-22)
 - **Date:** 2026-09-29
 - **Deciders:** the operator
 - **Supersedes:** the per-task worker-tier routing in `docs/07-roles-and-authority.md`

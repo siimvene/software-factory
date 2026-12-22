@@ -306,10 +306,8 @@ Reference Vertex route:
     "CONSORT_REVIEWERS": "codex,pi:google-vertex",
     "CONSORT_GCP_PROJECT": "<gcp project the Vertex calls bill to>",
     "CONSORT_GEMINI_LOCATION": "global",
-    "CONSORT_GCP_CREDENTIALS": "<path to a service-account key, only if ADC is not used>",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5"
+    "CONSORT_GCP_CREDENTIALS": "<path to a service-account key, only if ADC is not used>"
   },
-  "modelOverrides": { "claude-opus-5": "claude-opus-5-5" },
   "statusLine": { "type": "command", "command": "<what claude-hud:setup wrote>" }
 }
 ```
@@ -320,10 +318,8 @@ auth stay in the user environment:
 ```json
 {
   "env": {
-    "CONSORT_REVIEWERS": "codex,pi:<provider-id>:<model-id>",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5"
+    "CONSORT_REVIEWERS": "codex,pi:<provider-id>:<model-id>"
   },
-  "modelOverrides": { "claude-opus-5": "claude-opus-5-5" },
   "statusLine": { "type": "command", "command": "<what claude-hud:setup wrote>" }
 }
 ```
@@ -333,10 +329,8 @@ Codex-only route (no Pi, no Google keys):
 ```json
 {
   "env": {
-    "CONSORT_REVIEWERS": "codex",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5"
+    "CONSORT_REVIEWERS": "codex"
   },
-  "modelOverrides": { "claude-opus-5": "claude-opus-5-5" },
   "statusLine": { "type": "command", "command": "<what claude-hud:setup wrote>" }
 }
 ```
@@ -346,12 +340,16 @@ says why).
 
 `CONSORT_REVIEWERS` fixes the panel instead of leaving it to whichever backend is reachable; the
 workstation checker prints `OPTIONAL reviewer panel` for the Codex-only route.
-The model pin is the routing decision in
-[adr/0015](../adr/0015-every-agent-station-runs-the-top-tier.md): every station runs the top
-tier, and both knobs map the bare alias to the pinned release so an earlier one is never served.
-Set both in every Claude Code config directory on the machine; a directory without them is the
-leak [docs/13](../docs/13-failure-catalogue.md) records. The
-status line shows the served model, context and cost. Run `/claude-hud:setup` once and let it
+The blocks carry no model release on purpose: use the vendor's bare aliases (`opus`, `sonnet`).
+Pin a release only if someone owns the bump
+([adr/0020](../adr/0020-pin-a-model-only-if-you-own-the-bump.md)). To pin, set
+`ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL` to exact ids in the `env`
+block of every Claude Code config directory on the machine; a directory without them is the leak
+[docs/13](../docs/13-failure-catalogue.md) records. The pin covers the aliases only: an old full
+id written in a brief or a script is still served as written, `modelOverrides` or not
+`[measured 2026-12-22]`, so search for those at every bump.
+
+The status line shows the served model, context and cost. Run `/claude-hud:setup` once and let it
 write the status line entry. The reference machine also sets
 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. It is not required by anything in this directory.
 

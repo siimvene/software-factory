@@ -37,23 +37,29 @@ SERIOUS performance regression via the reviewer in round 3 `[measured 2026-09-05
 holds when the head actually verifies; it fails when the head waits (the 2 h 08 m idle stall in
 the same trial).
 
-Model routing inside the hands tier is one rule since 2026-09-29: every station runs the top
-tier, and reviewers and adversarial verifiers may run the reviewer model instead
-([adr/0015](../adr/0015-every-agent-station-runs-the-top-tier.md)). On the reference machine that
-is Opus 5.5 for every station and Fable 5.1 as the reviewer option. The model is passed
-explicitly on every spawn. Effort floor medium; high for money paths, security, adversarial
-verification, findings-driven fixes and debugging with an unknown root cause; the orchestrating
-session runs high. Escalation is by re-brief: a fresh station gets the failed attempt's evidence,
-never a retry of the same brief.
+Model routing inside the hands tier is by payoff
+([adr/0020](../adr/0020-pin-a-model-only-if-you-own-the-bump.md)):
 
-The rule it replaced defaulted BUILD stations to the mid tier and reserved the top tier for
-debugging, security side-agents, adversarial verification and fixes. Six mid-tier build cycles
-landed by 2026-09-09 with no regression attributed to the tier, at about half the bill
-`[measured 2026-09-08..09]`, and cycle 4 ran a top-tier backend station beside two mid-tier
-stations from one contract. That record is kept: it shows the mid tier did not visibly fail, at a
-sample size that could not have seen a tier effect either way. The operator's position is that
-correctness and coverage are the constraint, not token cost, and the cost side is re-measured
-against the payoff bar in [10-measurement](10-measurement.md).
+| Work | Tier |
+|---|---|
+| Bounded, well-specified, with a tight mechanical check: narrow edits, routine slices, sweeps, lookups | mid |
+| Architecture, money paths, security, persistence and concurrency, debugging with an unknown root cause, findings-driven fixes, high ambiguity, or unsure | top |
+| Anything on a review path, including a station that only merges or filters findings | top, or the reviewer model |
+
+The tier is passed explicitly on every spawn. Effort floor medium; high for money paths, security,
+adversarial verification, findings-driven fixes and debugging with an unknown root cause; the
+orchestrating session runs high. Escalation is by re-brief: a fresh station gets the failed
+attempt's evidence, never a retry of the same brief. Which release serves a tier is not part of
+the design: an adopter uses the vendor's alias, or pins a release if someone owns the bump.
+
+The rule has changed twice. Until 2026-09-29 BUILD stations defaulted to the mid tier. Six
+mid-tier build cycles landed by 2026-09-09 with no regression attributed to the tier, at about
+half the bill `[measured 2026-09-08..09]`, and cycle 4 ran a top-tier backend station beside two
+mid-tier stations from one contract. From 2026-09-29 to 2026-12-22 every station ran the top tier
+([adr/0015](../adr/0015-every-agent-station-runs-the-top-tier.md)), because a sample that small
+could not have seen a tier effect either way. That is still true: the current rule is the
+operator's judgement, not a measured result, and its cost side is read against the payoff bar in
+[10-measurement](10-measurement.md).
 
 Remediation of CRITICAL and SERIOUS findings runs at high effort: a fixer below the reviewer's
 depth closes the reported hole and opens an adjacent one.

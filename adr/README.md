@@ -19,8 +19,9 @@ The design's own decisions, in the format it asks adopters to use
 | [0012](0012-money-paths-are-mapped-and-agree.md) | Money paths are mapped end to end, and every exit agrees | proposed |
 | [0013](0013-merge-serialization-substrate-for-delegated-merge.md) | Merge serialization is the substrate for delegated merge | proposed |
 | [0014](0014-agents-merge-on-green-in-the-operators-own-repositories.md) | Agents merge on green in the operator's own repositories | withdrawn 2026-10-01: an operator-local practice, not part of the reference design |
-| [0015](0015-every-agent-station-runs-the-top-tier.md) | Every agent station runs the top tier | accepted (reference implementation) |
+| [0015](0015-every-agent-station-runs-the-top-tier.md) | Every agent station runs the top tier | superseded by 0020 |
 | [0016](0016-the-reviewer-gets-a-computed-impact-set.md) | The reviewer gets a computed impact set, and every module in it gets a verdict | proposed |
 | [0017](0017-mechanical-changes-ship-as-a-recipe.md) | Mechanical changes ship as a recipe: the recipe is reviewed, the diff is checked to be its output | proposed |
 | [0018](0018-graduation-into-a-context-repo-is-pr-only-by-default.md) | Graduation into a context repo is PR-only by default; a repo opts into auto-merge | accepted |
 | [0019](0019-the-repo-contract-is-agents-md-behind-a-claude-md-stub.md) | The repo contract is AGENTS.md, behind a CLAUDE.md stub | accepted |
+| [0020](0020-pin-a-model-only-if-you-own-the-bump.md) | The factory names model tiers; a pin belongs to whoever owns the bump | accepted |

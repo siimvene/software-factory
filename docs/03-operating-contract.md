@@ -64,9 +64,10 @@ replays past incidents against the changed contract.
 ## 4. Plan before change
 
 - Load the repo's agent instructions before the first edit. In multi-repo folders, load each.
-- Post a 2 to 6 step plan with an effort level per step. Every station runs the top tier,
-  reviewers may run the reviewer model, and the model is passed explicitly on every spawn
-  (adr 0015). Effort floor medium; high for money paths, security, adversarial verification,
+- Post a 2 to 6 step plan with an effort level per step. Bounded work with a
+  tight mechanical check may run the mid tier, everything else runs the top tier, review stations
+  run the top tier or the reviewer model, and the model is passed explicitly on every spawn
+  (adr 0020). Effort floor medium; high for money paths, security, adversarial verification,
   findings-driven fixes and debugging with an unknown root cause.
 - On a sized ticket (two or more modules, a new type or migration, a money, tenant or identity
   path) the program design note precedes the plan and the plan follows its slice order; the
@@ -156,6 +157,21 @@ When the task arc is complete and verified, nothing is in flight, and the sessio
 heavy context: write the handoff (state table, done-and-verified, gotchas, decisions waiting,
 verify-on-arrival commands, memory hints), commit it, and say it is safe to clear. Never hand
 off over in-flight work. See [templates/handoff.md](../templates/handoff.md).
+
+Do not leave "heavy context" to the agent's own sense of it. On one vendor benchmark (a single 1M
+window, no indication of what remained) a current top-tier model ran out of context before
+submitting on 52 % of tasks; with the remaining context shown, its score rose from 78.6 % to
+95.4 % `[field: vendor system card, as reported by llm-stats.com, 2026-12-21]`. Three rules follow
+`[designed 2026-12-22]`:
+
+- **A runner without compaction reports the remaining window** in or beside each tool result.
+  Never in the system prompt: a changing count there invalidates the prompt cache every turn. The
+  count is the context window, not a session token budget, which can be many times larger. A runner
+  that compacts, as Claude Code does, does not need this.
+- **Handover triggers key off the compaction point**, not a percentage of the window. On the
+  reference machine sessions with a 1M window compacted at about 35 % of it, so triggers set at
+  72 % and 80 % never fired `[measured 2026-12-19]`.
+- **A long station commits each working slice**, so running out loses a step and not the task.
 
 A handoff may instruct a verify, never a merge. Merge authority is the owner's (see ADR 0006);
 a handoff note that says "merge after green" launders a machine decision through the owner's

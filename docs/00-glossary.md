@@ -74,8 +74,8 @@ vendor's model), non-inheriting (the reviewer never saw the author's session), v
 before action (findings are hypotheses to check against code, not a work queue).
 
 **Head and hands.** A delegation shape: the head (the orchestrating session) selects, designs,
-reviews, directs remediation and runs the gate; the hands (fresh stations on the same top tier
-or a second vendor, fresh process per call; adr 0015) implement. The head verifies everything
+reviews, directs remediation and runs the gate; the hands (fresh stations, tier by
+payoff, or a second vendor, fresh process per call; adr 0020) implement. The head verifies everything
 itself.
 
 **PM hat / dev hat / owner.** The three human roles a turn touches. PM: intake and
