@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.36 (2026-12-22)
+
+The factory names model tiers, not releases, and long runs get a context budget.
+
+- `adr/0020`: a project takes the factory once and then lives on its own, so the design ships no
+  model release. Use the vendor's alias, or pin if someone owns the bump. Bounded work with a
+  mechanical check may run the mid tier again. Supersedes `adr/0015`.
+- `deploy/01-workstation-macos.md` section 7: the three settings blocks no longer pin a release
+  (they still installed the previous one). How to pin is described below them. **If you copied a
+  block earlier**, remove `ANTHROPIC_DEFAULT_OPUS_MODEL` and `modelOverrides`, or take ownership of
+  the pin.
+- `docs/03-operating-contract.md` section 10: a runner without compaction shows the remaining
+  window, handover triggers key off the compaction point, a long station commits each working
+  slice. `[designed]`
+- `docs/00`, `docs/07`, `docs/10`, `docs/13`, `STATUS.md`: routing and audit text follow.
+
 ## 0.2.35 (2026-11-22)
 
 The repository has a licence.
